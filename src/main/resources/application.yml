@@ -18,8 +18,8 @@ spring:
       client:
         registration:
           github:
-            client-id: Ov23li47zQLpIecBqzmb
-            client-secret: 21f26fe42702591f4e427a380e63e93fe6091d7e
+            client-id: ${GITHUB_CLIENT_ID:Ov23li47zQLpIecBqzmb}
+            client-secret: ${GITHUB_CLIENT_SECRET:}
             scope:
               - read:user
               - user:email
@@ -36,7 +36,7 @@ spring:
             user-name-attribute: login
 
 jwt:
-  secret: e1c365c317f94e4abf2040c75a35fc0e
+  secret: ${JWT_SECRET:local-dev-only-secret-change-me-0123456789}
   expiration-ms: 3600000
 
 logging:

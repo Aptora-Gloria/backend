@@ -44,7 +44,9 @@ Each module is split into `api` (controllers, request/response DTOs, mappers) â†
 docker compose up -d
 
 # 2. Register your own GitHub OAuth app (callback: http://localhost:5173/auth/callback)
-#    and put its client id/secret and a JWT secret into src/main/resources/application.yml
+export GITHUB_CLIENT_ID=...
+export GITHUB_CLIENT_SECRET=...
+export JWT_SECRET=$(openssl rand -hex 32)
 
 # 3. Run the API on http://localhost:8080
 ./mvnw spring-boot:run
